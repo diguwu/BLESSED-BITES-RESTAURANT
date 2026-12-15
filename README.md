@@ -60,10 +60,14 @@ MONGODB_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/blessed_bi
 ```
 
 ### 2. Install Dependencies
-From the root `BLESSED BITES RESTAURANT/` directory:
+Open terminals in `server/` and `client/`:
 ```powershell
-npm --prefix server install
-npm --prefix client install
+cd server
+npm install
+```
+```powershell
+cd client
+npm install
 ```
 
 ### 3. Run Backend & Frontend
@@ -71,13 +75,15 @@ Open two terminals inside `BLESSED BITES RESTAURANT/`:
 
 - **Start Backend (`server/`):**
   ```powershell
-  npm run server
+  cd server
+  npm run dev
   ```
   > Runs Express with `node --watch` on `http://localhost:4000`, connects to MongoDB Atlas via Mongoose, and seeds initial tables, menu dishes, profile, and demo users if empty.
 
 - **Start Frontend (`client/`):**
   ```powershell
-  npm run client
+  cd client
+  npm run dev
   ```
   > Opens AngularJS + Vite on `http://localhost:5173` and proxies `/api/*` requests to `http://localhost:4000`.
 
@@ -88,13 +94,12 @@ Open two terminals inside `BLESSED BITES RESTAURANT/`:
 | **Restaurant Owner** | `admin@blessedbites.com` | `admin123` | Unlocks `#/dashboard` management |
 
 ### 5. Additional Commands & Tests
-| Command | Description |
-| :--- | :--- |
-| `npm run server:start` | Run Express server once with `node src/index.js` |
-| `npm run test:server` | Run Express backend API test suite (`server/tests/api.test.js`) |
-| `npm run test:client` | Run AngularJS store & array helper tests (`client/tests/restaurant-system.test.js`) |
-| `npm test` | Run both server and client Vitest suites |
-| `npm run build` | Build production AngularJS bundle into `client/dist/` |
+| Folder | Command | Description |
+| :--- | :--- | :--- |
+| `server/` | `npm start` | Run Express server once with `node src/index.js` |
+| `server/` | `npm test` | Run Express backend API test suite (`server/tests/api.test.js`) |
+| `client/` | `npm test` | Run AngularJS store & array helper tests (`client/tests/restaurant-system.test.js`) |
+| `client/` | `npm run build` | Build production AngularJS bundle into `client/dist/` |
 
 ---
 
@@ -134,7 +139,6 @@ BLESSED BITES RESTAURANT/
 │   └── package.json
 ├── .gitignore
 ├── LICENSE                                 # MIT License
-├── package.json                            # Root scripts (npm run client, npm run server)
 └── README.md
 ```
 
