@@ -41,11 +41,27 @@ A full-stack **Restaurant Reservation, Floor Table Management & Food Ordering Sy
 
 ---
 
-## 🎨 Visual Assets
+## 📸 Screenshots
 
-| Login Showcase | Dining Hero | Signature Dishes |
-| :---: | :---: | :---: |
-| ![Login Grill](client/public/images/login-grill.jpg) | ![Dining Hero](client/public/images/dining-hero.jpg) | ![Truffle Risotto](client/public/images/dish-risotto.jpg) |
+### 1. Pre-Load Dual-Role Portal (User & Owner Login)
+| Customer Login | Restaurant Owner Login |
+| :---: | :---: |
+| ![Customer Login](docs/screenshots/login-user.png) | ![Owner Login](docs/screenshots/login-admin.png) |
+
+### 2. Customer Home & Table Selection
+| Restaurant Hero & About Us | Choose Your Table (Available & Reserved) |
+| :---: | :---: |
+| ![Customer Home](docs/screenshots/customer-home.png) | ![Choose Table](docs/screenshots/choose-table.png) |
+
+### 3. My Bookings Drawer & Full Menu Ordering
+| My Bookings Slide-Over Drawer | Full Menu & Course Filtering |
+| :---: | :---: |
+| ![My Bookings Drawer](docs/screenshots/customer-bookings.png) | ![Full Menu](docs/screenshots/customer-menu.png) |
+
+### 4. Owner Dashboard & Menu Management
+| Blessed Bites Owner Dashboard | Menu & Dishes Catalog + Action Dock |
+| :---: | :---: |
+| ![Owner Dashboard](docs/screenshots/admin-dashboard.png) | ![Admin Menu Management](docs/screenshots/admin-menu.png) |
 
 ---
 
@@ -137,6 +153,7 @@ BLESSED BITES RESTAURANT/
 │   ├── tests/api.test.js                   # Backend Supertest API suite (4 tests)
 │   ├── .env.example                        # Environment variable template
 │   └── package.json
+├── docs/screenshots/                       # Live website screenshots for README
 ├── .gitignore
 ├── LICENSE                                 # MIT License
 └── README.md
