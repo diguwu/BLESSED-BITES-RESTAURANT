@@ -1,0 +1,48 @@
+<div ng-class="$ctrl.styles.backdrop" ng-if="$ctrl.isOpen" ng-click="$ctrl.handleBackdrop($event)">
+  <aside ng-class="$ctrl.styles.panel" role="dialog" aria-modal="true" aria-label="My bookings">
+    <div ng-class="$ctrl.styles.header">
+      <h2 ng-class="$ctrl.styles.title">My bookings</h2>
+      <button type="button" class="bb-icon-btn" ng-click="$ctrl.close()" aria-label="Close bookings">
+        ✕
+      </button>
+    </div>
+
+    <div ng-class="$ctrl.styles.body">
+      <article ng-class="$ctrl.styles.bookingCard" ng-repeat="bk in $ctrl.bookings track by bk.id">
+        <div ng-class="$ctrl.styles.bookingTop">
+          <div>
+            <strong style="font-size: 0.96rem;">{{ bk.tableTitle }}</strong>
+            <div style="font-size: 0.78rem; color: var(--bb-ink-muted);">{{ $ctrl.profile.name }}</div>
+          </div>
+          <span class="bb-pill" ng-class="'bb-pill--' + bk.status">{{ bk.status }}</span>
+        </div>
+
+        <div ng-class="$ctrl.styles.bookingMeta">
+          <span>📅 {{ bk.formattedDate }}</span>
+          <span>🕒 {{ bk.timeSlot }}</span>
+          <span>👥 {{ bk.partySize }} seats</span>
+          <span>◫ {{ bk.tableFloor }}</span>
+        </div>
+
+        <button
+          type="button"
+          class="bb-btn bb-btn--danger bb-btn--sm"
+          style="width: 100%;"
+          ng-click="$ctrl.cancelBooking(bk.id)"
+        >
+          🗑 Cancel booking
+        </button>
+      </article>
+
+      <div class="bb-empty-state" ng-if="$ctrl.bookings.length === 0">
+        No active bookings yet. Choose an available table to reserve!
+      </div>
+    </div>
+
+    <div ng-class="$ctrl.styles.footer">
+      <button type="button" class="bb-btn" style="width: 100%;" ng-click="$ctrl.logout()">
+        ↪ Log out
+      </button>
+    </div>
+  </aside>
+</div>

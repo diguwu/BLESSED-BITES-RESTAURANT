@@ -1,0 +1,224 @@
+<!-- 1. Book Table Modal -->
+<div class="bb-modal-backdrop" ng-if="$ctrl.activeModal === 'bookTable'" ng-click="$ctrl.handleBackdrop($event)">
+  <section class="bb-modal" role="dialog" aria-modal="true" aria-label="Book table">
+    <div class="bb-modal__header">
+      <div>
+        <h2 style="font-size: 1.35rem;">Book {{ $ctrl.bookForm.tableName }}</h2>
+        <p style="font-size: 0.83rem; color: var(--bb-ink-secondary);">
+          {{ $ctrl.profile.name }} · {{ $ctrl.bookForm.floor }} · Up to {{ $ctrl.bookForm.maxCapacity }} guests
+        </p>
+      </div>
+      <button type="button" class="bb-icon-btn" ng-click="$ctrl.close()">✕</button>
+    </div>
+
+    <div class="bb-alert-error" ng-if="$ctrl.errorMessage" style="margin-bottom: 12px;">
+      {{ $ctrl.errorMessage }}
+    </div>
+
+    <form class="bb-form-grid" ng-submit="$ctrl.submitBooking()" novalidate>
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-bk-name">Guest Name</label>
+        <input id="bb-bk-name" type="text" class="bb-input" ng-model="$ctrl.bookForm.guestName" required />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-bk-date">Date</label>
+        <input id="bb-bk-date" type="date" bb-iso-date-input class="bb-input" ng-model="$ctrl.bookForm.date" required />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-bk-time">Time Slot</label>
+        <select id="bb-bk-time" class="bb-select" ng-model="$ctrl.bookForm.timeSlot">
+          <option ng-repeat="slot in $ctrl.timeSlots track by slot.value" value="{{ slot.value }}">
+            {{ slot.label }}
+          </option>
+        </select>
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-bk-party">Party Size</label>
+        <input
+          id="bb-bk-party"
+          type="number"
+          min="1"
+          max="{{ $ctrl.bookForm.maxCapacity }}"
+          class="bb-input"
+          ng-model="$ctrl.bookForm.partySize"
+        />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-bk-occasion">Occasion</label>
+        <input id="bb-bk-occasion" type="text" class="bb-input" ng-model="$ctrl.bookForm.occasion" />
+      </div>
+
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-bk-notes">Special Notes</label>
+        <textarea id="bb-bk-notes" rows="2" class="bb-textarea" ng-model="$ctrl.bookForm.notes"></textarea>
+      </div>
+
+      <div class="bb-row-wrap bb-form-grid__full" style="justify-content: flex-end; margin-top: 6px;">
+        <button type="button" class="bb-btn" ng-click="$ctrl.close()">Cancel</button>
+        <button type="submit" class="bb-btn bb-btn--amber">Confirm Booking</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- 2. Add Table Modal -->
+<div class="bb-modal-backdrop" ng-if="$ctrl.activeModal === 'addTable'" ng-click="$ctrl.handleBackdrop($event)">
+  <section class="bb-modal" role="dialog" aria-modal="true" aria-label="Add table">
+    <div class="bb-modal__header">
+      <h2 style="font-size: 1.35rem;">Add new table</h2>
+      <button type="button" class="bb-icon-btn" ng-click="$ctrl.close()">✕</button>
+    </div>
+
+    <div class="bb-alert-error" ng-if="$ctrl.errorMessage" style="margin-bottom: 12px;">
+      {{ $ctrl.errorMessage }}
+    </div>
+
+    <form class="bb-form-grid" ng-submit="$ctrl.submitAddTable()" novalidate>
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-tbl-name">Table Name / Number</label>
+        <input id="bb-tbl-name" type="text" class="bb-input" ng-model="$ctrl.tableForm.number" placeholder="e.g., Table 4" required />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-tbl-cap">Seats</label>
+        <input id="bb-tbl-cap" type="number" min="1" max="16" class="bb-input" ng-model="$ctrl.tableForm.capacity" required />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-tbl-floor">Floor</label>
+        <input id="bb-tbl-floor" type="text" class="bb-input" ng-model="$ctrl.tableForm.floor" placeholder="Floor 1" />
+      </div>
+
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-tbl-img">Table Photo</label>
+        <select id="bb-tbl-img" class="bb-select" ng-model="$ctrl.tableForm.image">
+          <option value="/images/dining-hero.jpg">Main Dining Room</option>
+          <option value="/images/table-bistro.jpg">Bistro Floor</option>
+          <option value="/images/table-platter.jpg">Signature Platter Table</option>
+        </select>
+      </div>
+
+      <div class="bb-row-wrap bb-form-grid__full" style="justify-content: flex-end; margin-top: 6px;">
+        <button type="button" class="bb-btn" ng-click="$ctrl.close()">Cancel</button>
+        <button type="submit" class="bb-btn bb-btn--amber">Add table</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- 3. Add / Edit Dish Modal -->
+<div class="bb-modal-backdrop" ng-if="$ctrl.activeModal === 'dishForm'" ng-click="$ctrl.handleBackdrop($event)">
+  <section class="bb-modal" role="dialog" aria-modal="true" aria-label="Dish form">
+    <div class="bb-modal__header">
+      <h2 style="font-size: 1.35rem;">{{ $ctrl.editingDishId ? 'Edit dish' : 'Add food item' }}</h2>
+      <button type="button" class="bb-icon-btn" ng-click="$ctrl.close()">✕</button>
+    </div>
+
+    <div class="bb-alert-error" ng-if="$ctrl.errorMessage" style="margin-bottom: 12px;">
+      {{ $ctrl.errorMessage }}
+    </div>
+
+    <form class="bb-form-grid" ng-submit="$ctrl.submitDish()" novalidate>
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-dish-name">Dish Name</label>
+        <input id="bb-dish-name" type="text" class="bb-input" ng-model="$ctrl.dishForm.name" required />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-dish-cat">Course Category</label>
+        <select id="bb-dish-cat" class="bb-select" ng-model="$ctrl.dishForm.category">
+          <option ng-repeat="cat in $ctrl.categories track by cat" value="{{ cat }}">{{ cat }}</option>
+        </select>
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-dish-price">Price (₹)</label>
+        <input id="bb-dish-price" type="number" min="1" class="bb-input" ng-model="$ctrl.dishForm.price" required />
+      </div>
+
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-dish-img">Dish Image</label>
+        <select id="bb-dish-img" class="bb-select" ng-model="$ctrl.dishForm.image">
+          <option value="/images/dish-risotto.jpg">Risotto / Pasta Bowl</option>
+          <option value="/images/dish-pizza.jpg">Artisan Pizza</option>
+          <option value="/images/dish-salmon.jpg">Seared Salmon / Main</option>
+          <option value="/images/table-platter.jpg">Roasted Grill / Platter</option>
+          <option value="/images/dish-dessert.jpg">Chocolate / Velvet Cake</option>
+        </select>
+      </div>
+
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-dish-desc">Description</label>
+        <textarea id="bb-dish-desc" rows="2" class="bb-textarea" ng-model="$ctrl.dishForm.description"></textarea>
+      </div>
+
+      <label class="bb-form-grid__full" style="display:flex; align-items:center; gap: 8px; font-size: 0.85rem; color: var(--bb-ink-secondary);">
+        <input type="checkbox" ng-model="$ctrl.dishForm.featured" />
+        Highlight in “From our kitchen” section
+      </label>
+
+      <div class="bb-row-wrap bb-form-grid__full" style="justify-content: flex-end; margin-top: 6px;">
+        <button type="button" class="bb-btn" ng-click="$ctrl.close()">Cancel</button>
+        <button type="submit" class="bb-btn bb-btn--amber">
+          {{ $ctrl.editingDishId ? 'Save Dish' : 'Add Dish' }}
+        </button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<!-- 4. Edit Restaurant Profile Modal -->
+<div class="bb-modal-backdrop" ng-if="$ctrl.activeModal === 'editProfile'" ng-click="$ctrl.handleBackdrop($event)">
+  <section class="bb-modal" role="dialog" aria-modal="true" aria-label="Edit restaurant profile">
+    <div class="bb-modal__header">
+      <h2 style="font-size: 1.35rem;">Edit restaurant profile</h2>
+      <button type="button" class="bb-icon-btn" ng-click="$ctrl.close()">✕</button>
+    </div>
+
+    <form class="bb-form-grid" ng-submit="$ctrl.submitProfile()" novalidate>
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-prof-name">Restaurant Name</label>
+        <input id="bb-prof-name" type="text" class="bb-input" ng-model="$ctrl.profileForm.name" required />
+      </div>
+
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-prof-addr">Address</label>
+        <input id="bb-prof-addr" type="text" class="bb-input" ng-model="$ctrl.profileForm.address" />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-prof-phone">Phone</label>
+        <input id="bb-prof-phone" type="text" class="bb-input" ng-model="$ctrl.profileForm.phone" />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-prof-email">Email</label>
+        <input id="bb-prof-email" type="email" class="bb-input" ng-model="$ctrl.profileForm.email" />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-prof-hours">Opening Hours</label>
+        <input id="bb-prof-hours" type="text" class="bb-input" ng-model="$ctrl.profileForm.hours" />
+      </div>
+
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-prof-closed">Closed Note</label>
+        <input id="bb-prof-closed" type="text" class="bb-input" ng-model="$ctrl.profileForm.closedNote" />
+      </div>
+
+      <div class="bb-field bb-form-grid__full">
+        <label class="bb-field__label" for="bb-prof-about">About Description</label>
+        <textarea id="bb-prof-about" rows="3" class="bb-textarea" ng-model="$ctrl.profileForm.about"></textarea>
+      </div>
+
+      <div class="bb-row-wrap bb-form-grid__full" style="justify-content: flex-end; margin-top: 6px;">
+        <button type="button" class="bb-btn" ng-click="$ctrl.close()">Cancel</button>
+        <button type="submit" class="bb-btn bb-btn--amber">Save Profile</button>
+      </div>
+    </form>
+  </section>
+</div>

@@ -1,0 +1,57 @@
+<div class="bb-container bb-section" style="padding-top: 28px; padding-bottom: 64px;">
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: 14px; margin-bottom: 24px;">
+    <div>
+      <a href="#/home" style="font-size: 0.84rem; color: var(--bb-accent); font-weight: 600;">
+        ← Back to {{ $ctrl.profile.name }}
+      </a>
+      <h1 style="font-size: 2rem; margin-top: 6px;">Full Menu &amp; Ordering</h1>
+      <p style="font-size: 0.88rem; color: var(--bb-ink-secondary); margin-top: 3px;">
+        Filter courses and add dishes to your takeout or delivery order.
+      </p>
+    </div>
+
+    <div class="bb-row-wrap">
+      <button type="button" class="bb-btn" ng-click="$ctrl.openBookings()">
+        My bookings ({{ $ctrl.myBookingsCount }})
+      </button>
+      <button type="button" class="bb-btn bb-btn--amber" ng-click="$ctrl.openCart()">
+        Order Cart ({{ $ctrl.cartCount }})
+      </button>
+    </div>
+  </div>
+
+  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap: 12px; margin-bottom: 22px;">
+    <div class="bb-tabs">
+      <button
+        type="button"
+        class="bb-tab"
+        ng-repeat="cat in $ctrl.categoryTabs track by cat.name"
+        ng-class="{ 'bb-tab--active': $ctrl.activeCategory === cat.name }"
+        ng-click="$ctrl.setCategory(cat.name)"
+      >
+        {{ cat.name }} ({{ cat.count }})
+      </button>
+    </div>
+
+    <input
+      type="search"
+      class="bb-input"
+      style="width: 240px;"
+      placeholder="Search dishes..."
+      ng-model="$ctrl.searchQuery"
+      ng-change="$ctrl.recomputeDishes()"
+    />
+  </div>
+
+  <div class="bb-grid-3" ng-if="$ctrl.visibleDishes.length > 0">
+    <bb-dish-card
+      ng-repeat="dish in $ctrl.visibleDishes track by dish.id"
+      dish="dish"
+      on-add="$ctrl.addToOrder(dish)"
+    ></bb-dish-card>
+  </div>
+
+  <div class="bb-empty-state" ng-if="$ctrl.visibleDishes.length === 0">
+    No dishes match your filter.
+  </div>
+</div>

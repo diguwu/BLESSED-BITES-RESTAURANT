@@ -1,0 +1,256 @@
+<div class="bb-container" ng-class="$ctrl.styles.page">
+  <header ng-class="$ctrl.styles.header">
+    <div>
+      <h1 ng-class="$ctrl.styles.title">{{ $ctrl.profile.name }} dashboard</h1>
+      <p ng-class="$ctrl.styles.subtitle">Live view of your tables, orders, and menu catalog.</p>
+    </div>
+
+    <div class="bb-row-wrap">
+      <button type="button" class="bb-btn bb-btn--sm" ng-click="$ctrl.logout()">↪ Log out</button>
+    </div>
+  </header>
+
+  <!-- KPI Row + Occupancy Bar -->
+  <section>
+    <div class="bb-grid-4">
+      <article ng-class="$ctrl.styles.kpiCard">
+        <div ng-class="$ctrl.styles.kpiIcon">◫</div>
+        <div>
+          <div ng-class="$ctrl.styles.kpiNum">{{ $ctrl.kpis.totalTables }}</div>
+          <div ng-class="$ctrl.styles.kpiLabel">Total tables</div>
+        </div>
+      </article>
+
+      <article ng-class="$ctrl.styles.kpiCard">
+        <div ng-class="[$ctrl.styles.kpiIcon, $ctrl.styles.kpiIconBooked]">🔒</div>
+        <div>
+          <div ng-class="$ctrl.styles.kpiNum">{{ $ctrl.kpis.bookedCount }}</div>
+          <div ng-class="$ctrl.styles.kpiLabel">Booked</div>
+        </div>
+      </article>
+
+      <article ng-class="$ctrl.styles.kpiCard">
+        <div ng-class="[$ctrl.styles.kpiIcon, $ctrl.styles.kpiIconFree]">✓</div>
+        <div>
+          <div ng-class="$ctrl.styles.kpiNum">{{ $ctrl.kpis.freeCount }}</div>
+          <div ng-class="$ctrl.styles.kpiLabel">Not booked</div>
+        </div>
+      </article>
+
+      <article ng-class="$ctrl.styles.kpiCard">
+        <div ng-class="[$ctrl.styles.kpiIcon, $ctrl.styles.kpiIconOrders]">🛒</div>
+        <div>
+          <div ng-class="$ctrl.styles.kpiNum">{{ $ctrl.kpis.activeOrders }}</div>
+          <div ng-class="$ctrl.styles.kpiLabel">Active Orders</div>
+        </div>
+      </article>
+    </div>
+
+    <div ng-class="$ctrl.styles.occupancyCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 10px; font-size: 0.85rem;">
+        <span style="color: var(--bb-ink-secondary);">Occupancy</span>
+        <strong>{{ $ctrl.kpis.occupancyPct }}%</strong>
+      </div>
+      <div class="bb-progress">
+        <div class="bb-progress__fill" ng-style="{ width: $ctrl.kpis.occupancyPct + '%' }"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Orders -->
+  <section style="margin-top: 34px;">
+    <div ng-class="$ctrl.styles.sectionHeader">
+      <div>
+        <h2 ng-class="$ctrl.styles.sectionTitle">Customer Orders</h2>
+        <p ng-class="$ctrl.styles.sectionSub">
+          Live food orders placed by customers for takeout &amp; delivery.
+        </p>
+      </div>
+
+      <div class="bb-tabs">
+        <button
+          type="button"
+          class="bb-tab"
+          ng-repeat="tab in $ctrl.orderTabs track by tab.label"
+          ng-class="{ 'bb-tab--active': $ctrl.orderStatusFilter === tab.label }"
+          ng-click="$ctrl.setOrderFilter(tab.label)"
+        >
+          {{ tab.label }} ({{ tab.count }})
+        </button>
+        <button type="button" class="bb-tab" ng-click="$ctrl.refresh()">↻ Refresh</button>
+      </div>
+    </div>
+
+    <div class="bb-stack" ng-if="$ctrl.visibleOrders.length > 0">
+      <article class="bb-card" ng-repeat="ord in $ctrl.visibleOrders track by ord.id">
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap: 10px;">
+          <div>
+            <strong>{{ ord.id }}</strong> · {{ ord.customerName }}
+            <span style="font-size: 0.8rem; color: var(--bb-ink-muted);">({{ ord.orderType }})</span>
+            <div style="font-size: 0.82rem; color: var(--bb-ink-secondary); margin-top: 4px;">
+              <span ng-repeat="item in ord.items track by item.id">
+                {{ item.quantity }}× {{ item.name }}{{ $last ? '' : ', ' }}
+              </span>
+            </div>
+          </div>
+
+          <div class="bb-row-wrap">
+            <strong style="color: var(--bb-accent);">₹{{ ord.total }}</strong>
+            <span class="bb-pill" ng-class="'bb-pill--' + $ctrl.slugify(ord.status)">{{ ord.status }}</span>
+            <select
+              class="bb-select"
+              style="width: auto; padding: 5px 10px; font-size: 0.8rem;"
+              ng-model="ord.status"
+              ng-change="$ctrl.changeOrderStatus(ord.id, ord.status)"
+            >
+              <option ng-repeat="st in $ctrl.orderStatuses track by st" value="{{ st }}">{{ st }}</option>
+            </select>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="bb-empty-state" ng-if="$ctrl.visibleOrders.length === 0">
+      <div style="font-size: 1.4rem; margin-bottom: 6px;">🛒</div>
+      <div style="font-weight: 600; color: var(--bb-ink);">No orders found in this filter.</div>
+      <div style="font-size: 0.82rem; margin-top: 3px;">
+        When customers place food orders from the menu, orders will appear here in real time.
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Details -->
+  <section style="margin-top: 34px;">
+    <div ng-class="$ctrl.styles.sectionHeader">
+      <h2 ng-class="$ctrl.styles.sectionTitle">Table details</h2>
+    </div>
+
+    <div class="bb-stack">
+      <article
+        ng-class="[$ctrl.styles.tableRow, tbl.isBooked ? $ctrl.styles.tableRowBooked : '']"
+        ng-repeat="tbl in $ctrl.enrichedTables track by tbl.id"
+      >
+        <div style="display:flex; align-items:center; gap: 12px;">
+          <span ng-class="$ctrl.styles.tableNumBox">{{ tbl.number.replace('Table ', '') }}</span>
+          <div>
+            <div style="font-size: 0.85rem; color: var(--bb-ink-secondary);">👥 {{ tbl.capacity }} seats</div>
+            <div style="font-size: 0.8rem; color: var(--bb-ink-muted);">◫ {{ tbl.floor }}</div>
+          </div>
+        </div>
+
+        <div style="text-align: center;" ng-if="tbl.activeBooking">
+          <div style="font-weight: 600; font-size: 0.9rem;">{{ tbl.bookedGuestName }}</div>
+          <div style="font-size: 0.78rem; color: var(--bb-ink-muted);" ng-if="tbl.bookedGuestEmail">
+            {{ tbl.bookedGuestEmail }}
+          </div>
+          <div style="font-size: 0.78rem; color: var(--bb-ink-secondary);">
+            {{ tbl.bookedDateDisplay }} · {{ tbl.bookedTime }}
+          </div>
+        </div>
+        <div ng-if="!tbl.activeBooking"></div>
+
+        <div class="bb-row-wrap" style="justify-content: flex-end;">
+          <span
+            class="bb-pill"
+            ng-class="tbl.isBooked ? 'bb-pill--booked' : 'bb-pill--available'"
+          >
+            {{ tbl.isBooked ? 'Booked' : 'Not booked' }}
+          </span>
+          <button
+            type="button"
+            class="bb-btn bb-btn--sm"
+            ng-if="tbl.isBooked"
+            ng-click="$ctrl.freeTable(tbl)"
+          >
+            Free
+          </button>
+          <button
+            type="button"
+            class="bb-icon-btn"
+            ng-click="$ctrl.deleteTable(tbl.id)"
+            title="Delete table"
+            aria-label="Delete {{ tbl.number }}"
+          >
+            🗑
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Menu & Dishes -->
+  <section style="margin-top: 38px;">
+    <div ng-class="$ctrl.styles.sectionHeader">
+      <div>
+        <h2 ng-class="$ctrl.styles.sectionTitle">Menu &amp; Dishes</h2>
+        <p ng-class="$ctrl.styles.sectionSub">Manage your menu catalog categorized by courses.</p>
+      </div>
+
+      <div class="bb-tabs">
+        <button
+          type="button"
+          class="bb-tab"
+          ng-repeat="cat in $ctrl.menuCategoryTabs track by cat.name"
+          ng-class="{ 'bb-tab--active': $ctrl.menuCategoryFilter === cat.name }"
+          ng-click="$ctrl.setMenuCategory(cat.name)"
+        >
+          {{ cat.name }} ({{ cat.count }})
+        </button>
+      </div>
+    </div>
+
+    <div class="bb-stack">
+      <article ng-class="$ctrl.styles.dishRow" ng-repeat="dish in $ctrl.visibleMenuItems track by dish.id">
+        <div style="display:flex; align-items:center; gap: 14px; min-width: 0; flex: 1;">
+          <img ng-src="{{ dish.image }}" alt="{{ dish.name }}" ng-class="$ctrl.styles.dishThumb" />
+          <div style="min-width: 0;">
+            <div class="bb-row-wrap" style="gap: 8px;">
+              <strong style="font-size: 0.96rem;">{{ dish.name }}</strong>
+              <span class="bb-pill" ng-class="'bb-pill--' + dish.categorySlug">{{ dish.category }}</span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--bb-ink-secondary); margin-top: 4px;">
+              {{ dish.description }}
+            </p>
+          </div>
+        </div>
+
+        <div class="bb-row-wrap" style="flex-shrink: 0;">
+          <strong style="color: var(--bb-accent); font-size: 0.95rem; margin-right: 6px;">₹{{ dish.price }}</strong>
+          <button
+            type="button"
+            class="bb-icon-btn bb-icon-btn--amber"
+            ng-click="$ctrl.openEditDish(dish)"
+            title="Edit dish"
+            aria-label="Edit {{ dish.name }}"
+          >
+            ✎
+          </button>
+          <button
+            type="button"
+            class="bb-icon-btn"
+            ng-click="$ctrl.deleteDish(dish.id)"
+            title="Delete dish"
+            aria-label="Delete {{ dish.name }}"
+          >
+            🗑
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Floating Bottom Action Pill Dock -->
+  <div ng-class="$ctrl.styles.dockWrap">
+    <div ng-class="$ctrl.styles.dock">
+      <button type="button" class="bb-btn bb-btn--ghost bb-btn--pill" ng-click="$ctrl.openEditProfile()">
+        ✎ Edit profile
+      </button>
+      <button type="button" class="bb-btn bb-btn--ghost bb-btn--pill" ng-click="$ctrl.openAddFood()">
+        🍴 Add food
+      </button>
+      <button type="button" class="bb-btn bb-btn--amber bb-btn--pill" ng-click="$ctrl.openAddTable()">
+        ◫ Add table
+      </button>
+    </div>
+  </div>
+</div>

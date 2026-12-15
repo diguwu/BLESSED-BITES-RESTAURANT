@@ -1,0 +1,21 @@
+{
+  "name": "blessed-bites-restaurant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blessed Bites Restaurant Reservation & Table Management System built with AngularJS 1.x and Vite",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "angular": "^1.8.3",
+    "angular-route": "^1.8.3"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0",
+    "vitest": "^3.0.8"
+  }
+}

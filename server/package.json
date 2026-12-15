@@ -1,0 +1,22 @@
+{
+  "name": "blessed-bites-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Blessed Bites Restaurant Reservation & Table Management REST API",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^4.21.2",
+    "mongoose": "^9.13.5"
+  },
+  "devDependencies": {
+    "supertest": "^7.0.0",
+    "vitest": "^3.0.8"
+  }
+}

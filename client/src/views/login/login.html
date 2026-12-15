@@ -1,0 +1,132 @@
+<div ng-class="$ctrl.styles.page">
+  <section
+    ng-class="$ctrl.styles.visualPane"
+    ng-style="{ 'background-image': 'url(/images/login-grill.jpg)' }"
+  >
+    <div ng-class="$ctrl.styles.visualTop">
+      <div ng-class="$ctrl.styles.brandMark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2" />
+          <path d="M7 2v20" />
+          <path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7" />
+        </svg>
+        <span>{{ $ctrl.profile.name }}</span>
+      </div>
+      <span ng-class="$ctrl.styles.taglinePill">{{ $ctrl.profile.tagline }}</span>
+    </div>
+
+    <div ng-class="$ctrl.styles.visualBottom">
+      <h1 ng-class="$ctrl.styles.heroTitle">Your table is waiting.</h1>
+      <p ng-class="$ctrl.styles.heroCopy">
+        Pick a table, choose a time, and walk in knowing it’s yours.
+      </p>
+    </div>
+  </section>
+
+  <section ng-class="$ctrl.styles.formPane">
+    <div ng-class="$ctrl.styles.formBox">
+      <div>
+        <h2 ng-class="$ctrl.styles.formTitle">
+          {{ $ctrl.mode === 'register' ? 'Create an account' : ($ctrl.role === 'owner' ? 'Owner sign in' : 'Welcome back') }}
+        </h2>
+        <p ng-class="$ctrl.styles.formSub">
+          {{ $ctrl.mode === 'register' ? 'Join Blessed Bites Restaurant to reserve & order.' : ($ctrl.role === 'owner' ? 'Sign in to manage tables, orders & dishes.' : 'Sign in to book your table.') }}
+        </p>
+      </div>
+
+      <div class="bb-alert-error" ng-if="$ctrl.errorMessage">{{ $ctrl.errorMessage }}</div>
+
+      <form class="bb-stack" style="gap: 12px;" ng-submit="$ctrl.submit()" novalidate>
+        <div ng-class="$ctrl.styles.inputWrap" ng-if="$ctrl.mode === 'register'">
+          <span ng-class="$ctrl.styles.inputIcon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+              <circle cx="12" cy="7" r="4" />
+            </svg>
+          </span>
+          <input
+            type="text"
+            ng-class="$ctrl.styles.lightInput"
+            ng-model="$ctrl.form.name"
+            placeholder="Your full name"
+          />
+        </div>
+
+        <div ng-class="$ctrl.styles.inputWrap">
+          <span ng-class="$ctrl.styles.inputIcon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="4" width="20" height="16" rx="2" />
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+            </svg>
+          </span>
+          <input
+            type="email"
+            ng-class="$ctrl.styles.lightInput"
+            ng-model="$ctrl.form.email"
+            placeholder="you@gmail.com"
+            required
+          />
+        </div>
+
+        <div ng-class="$ctrl.styles.inputWrap">
+          <span ng-class="$ctrl.styles.inputIcon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </span>
+          <input
+            type="password"
+            ng-class="$ctrl.styles.lightInput"
+            ng-model="$ctrl.form.password"
+            placeholder="••••••"
+            required
+          />
+        </div>
+
+        <button type="submit" ng-class="$ctrl.styles.submitBtn" ng-disabled="$ctrl.submitting">
+          {{ $ctrl.submitting ? 'Signing in...' : ($ctrl.mode === 'register' ? 'Create account' : 'Sign in') }}
+        </button>
+      </form>
+
+      <div ng-class="$ctrl.styles.switchRow" ng-if="$ctrl.role !== 'owner'">
+        <span ng-if="$ctrl.mode === 'login'">
+          New here?
+          <button type="button" ng-class="$ctrl.styles.switchLink" ng-click="$ctrl.toggleMode('register')">
+            Create an account
+          </button>
+        </span>
+        <span ng-if="$ctrl.mode === 'register'">
+          Already have an account?
+          <button type="button" ng-class="$ctrl.styles.switchLink" ng-click="$ctrl.toggleMode('login')">
+            Sign in
+          </button>
+        </span>
+      </div>
+
+      <button type="button" ng-class="$ctrl.styles.ownerToggle" ng-click="$ctrl.toggleRole()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        </svg>
+        <span>
+          {{ $ctrl.role === 'owner' ? 'Customer sign in' : 'Restaurant owner login' }}
+        </span>
+      </button>
+
+      <div ng-class="$ctrl.styles.demoHint">
+        <div>
+          <strong>Demo {{ $ctrl.role === 'owner' ? 'Owner' : 'Customer' }}:</strong>
+          <span>{{ $ctrl.role === 'owner' ? 'admin@blessedbites.com / admin123' : 'demo@gmail.com / demo123' }}</span>
+        </div>
+        <button
+          type="button"
+          class="bb-btn bb-btn--sm"
+          style="width: fit-content;"
+          ng-click="$ctrl.fillDemo()"
+        >
+          Fill demo credentials
+        </button>
+      </div>
+    </div>
+  </section>
+</div>

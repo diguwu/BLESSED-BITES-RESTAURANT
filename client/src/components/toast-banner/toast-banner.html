@@ -1,0 +1,11 @@
+<div class="bb-toast" ng-if="$ctrl.toast" ng-class="'bb-toast--' + $ctrl.toast.type" role="status" aria-live="polite">
+  <span style="flex: 1;">{{ $ctrl.toast.message }}</span>
+  <button
+    type="button"
+    class="bb-btn bb-btn--sm"
+    style="background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.22); color: #fff;"
+    ng-click="$ctrl.dismiss()"
+  >
+    Dismiss
+  </button>
+</div>

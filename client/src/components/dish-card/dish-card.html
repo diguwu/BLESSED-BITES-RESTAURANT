@@ -1,0 +1,18 @@
+<article ng-class="$ctrl.styles.card">
+  <div ng-class="$ctrl.styles.media">
+    <img ng-src="{{ $ctrl.dish.image }}" alt="{{ $ctrl.dish.name }}" ng-class="$ctrl.styles.img" />
+  </div>
+
+  <div ng-class="$ctrl.styles.body">
+    <div ng-class="$ctrl.styles.topRow">
+      <h3 ng-class="$ctrl.styles.title">{{ $ctrl.dish.name }}</h3>
+      <span ng-class="$ctrl.styles.priceBadge">₹{{ $ctrl.dish.price }}</span>
+    </div>
+
+    <p ng-class="$ctrl.styles.desc">{{ $ctrl.dish.description }}</p>
+
+    <button type="button" ng-class="$ctrl.styles.actionBtn" ng-click="$ctrl.onAdd({ dish: $ctrl.dish })">
+      + Add to order
+    </button>
+  </div>
+</article>

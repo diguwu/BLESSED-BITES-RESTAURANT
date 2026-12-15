@@ -1,0 +1,49 @@
+<div ng-class="$ctrl.styles.backdrop" ng-if="$ctrl.isOpen" ng-click="$ctrl.handleBackdrop($event)">
+  <aside ng-class="$ctrl.styles.panel" role="dialog" aria-modal="true" aria-label="Your order">
+    <div ng-class="$ctrl.styles.header">
+      <h2 ng-class="$ctrl.styles.title">Your order</h2>
+      <button type="button" class="bb-icon-btn" ng-click="$ctrl.close()" aria-label="Close order cart">
+        ✕
+      </button>
+    </div>
+
+    <div ng-class="$ctrl.styles.body">
+      <article ng-class="$ctrl.styles.bookingCard" ng-repeat="item in $ctrl.cart track by item.id">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap: 10px;">
+          <div>
+            <strong style="font-size: 0.92rem;">{{ item.name }}</strong>
+            <div style="font-size: 0.8rem; color: var(--bb-accent);">₹{{ item.price }} each</div>
+          </div>
+          <div class="bb-row-wrap" style="gap: 6px;">
+            <button type="button" class="bb-btn bb-btn--sm" ng-click="$ctrl.updateQty(item.id, -1)">−</button>
+            <strong style="min-width: 18px; text-align:center;">{{ item.quantity }}</strong>
+            <button type="button" class="bb-btn bb-btn--sm" ng-click="$ctrl.updateQty(item.id, 1)">+</button>
+          </div>
+        </div>
+      </article>
+
+      <div class="bb-empty-state" ng-if="$ctrl.cart.length === 0">
+        Your order is empty. Add dishes from “From our kitchen” or the Menu.
+      </div>
+    </div>
+
+    <div ng-class="$ctrl.styles.footer" ng-if="$ctrl.cart.length > 0">
+      <div class="bb-field">
+        <label class="bb-field__label" for="bb-order-type">Order Type</label>
+        <select id="bb-order-type" class="bb-select" ng-model="$ctrl.orderType">
+          <option value="Takeout">Takeout Pickup</option>
+          <option value="Delivery">Local Delivery</option>
+        </select>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size: 0.96rem;">
+        <span style="color: var(--bb-ink-secondary);">Total</span>
+        <strong style="color: var(--bb-accent); font-size: 1.15rem;">₹{{ $ctrl.total }}</strong>
+      </div>
+
+      <button type="button" class="bb-btn bb-btn--amber" style="width: 100%;" ng-click="$ctrl.placeOrder()">
+        Place Order
+      </button>
+    </div>
+  </aside>
+</div>
